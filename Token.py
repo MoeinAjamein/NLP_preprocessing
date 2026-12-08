@@ -1,5 +1,6 @@
 import nltk
 import string
+import re
 from nltk.tokenize import sent_tokenize, word_tokenize
 from nltk.stem import PorterStemmer, WordNetLemmatizer
 from nltk.corpus import wordnet
@@ -18,15 +19,18 @@ I am an adventurous and open-minded person who is highly resourceful when solvin
 My friends describe me as gregarious and witty. I love learning new things 🚀 and sharing bright ideas 💡.
 My favorite emoji is 😕. #NLP #DataScience #AI"""
 
+pattern = r'\b(\d+(?:\.\d+)?)\s*(cm|kg|g|m|mm|km|lb|lbs|ft|in|oz)\b'
+text_processed = re.sub(pattern, r'\1\2', text, flags=re.IGNORECASE)
+
 # 1. Sentence Splitting
 print("--- 1. Sentence Splitting ---")
-sentences = sent_tokenize(text)
+sentences = sent_tokenize(text_processed)
 for i, sent in enumerate(sentences):
     print(f"Sentence {i+1}: {sent}")
 
 # 2. Tokenization
 print("\n--- 2. Tokenization ---")
-tokens = word_tokenize(text)
+tokens = word_tokenize(text_processed)
 print(tokens)
 
 # Clean tokens: Remove punctuation, keep emojis
